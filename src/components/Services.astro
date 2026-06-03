@@ -1,0 +1,127 @@
+---
+const services = [
+	{
+		title: "Preventive Maintenance",
+		description: "Ensure top performance with regular inspections, proactive maintenance plans, and early problem detection.",
+		icon: "shield-check"
+	},
+	{
+		title: "Reliable Repair",
+		description: "Expert technicians tackle diverse equipment issues for healthcare and industrial settings, minimizing downtime.",
+		icon: "wrench"
+	},
+	{
+		title: "Technical Support",
+		description: "Leverage our expertise for customized advice and practical solutions to your maintenance needs.",
+		icon: "chat-alt-2"
+	},
+	{
+		title: "Spare Parts Provision",
+		description: "Access a comprehensive inventory of high-quality spare parts and equipment for smooth operation.",
+		icon: "cube"
+	},
+	{
+		title: "System Upgrade",
+		description: "Revitalize your equipment with expert recommendations and seamless implementation of new technologies.",
+		icon: "trending-up"
+	},
+	{
+		title: "Training Programs",
+		description: "Empower your team with tailored training programs to enhance operational and maintenance capabilities.",
+		icon: "academic-cap"
+	}
+];
+
+const catalogItems = [
+	{
+		title: "Genset Repair & Service",
+		description: "Comprehensive maintenance and servicing for your Generator Set (Genset).",
+		image: "/images/product-1.jpg",
+		link: "https://e-katalog.lkpp.go.id/id/search-produk?authenticityToken=e873c1eeb60e27354055d979085dfaef23a61da9&q=pemeliharaan+genset&pid=920418&mid=&sni=-99&gt=&lt="
+	},
+	{
+		title: "AC Repair & Service",
+		description: "Professional maintenance and servicing for your Air Conditioner (AC) systems.",
+		image: "/images/product-2.jpg",
+		link: "https://e-katalog.lkpp.go.id/id/search-produk?authenticityToken=e873c1eeb60e27354055d979085dfaef23a61da9&q=pemeliharaan+ac&pid=920418&mid=&sni=-99&gt=&lt="
+	},
+	{
+		title: "UPS Repair & Service",
+		description: "Guarantee uptime with maintenance for your Uninterruptible Power Supply.",
+		image: "/images/product-3.jpg",
+		link: "https://e-katalog.lkpp.go.id/id/search-produk?authenticityToken=e873c1eeb60e27354055d979085dfaef23a61da9&q=pemeliharaan+ups&pid=920418&mid=&sni=-99&gt=&lt="
+	}
+]
+---
+
+<section id="services" class="section-padding bg-slate-50 border-t border-slate-200">
+	<div class="container mx-auto px-4 sm:px-6 lg:px-8">
+		
+		<!-- Main Services -->
+		<div class="text-center max-w-3xl mx-auto mb-16">
+			<div class="inline-block mb-3 text-primary-600 font-semibold tracking-wide uppercase text-sm bg-primary-50 px-3 py-1 rounded-full">Explore</div>
+			<h2 class="heading-lg mb-6">Our Core Services</h2>
+			<p class="text-body text-lg">
+				Discover seamless healthcare equipment maintenance and cutting-edge industrial solutions. We excel in reliable, professional offerings to ensure optimal system functionality.
+			</p>
+		</div>
+
+		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-24">
+			{services.map(service => (
+				<div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-xl hover:border-primary-100 transition-all duration-300 group">
+					<div class="w-14 h-14 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center mb-6 group-hover:bg-primary-600 group-hover:text-white transition-colors duration-300">
+						<!-- Using a generic placeholder icon mapping since we don't have heroicons installed by default, using basic SVG shapes for now -->
+						<svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+						</svg>
+					</div>
+					<h3 class="text-xl font-bold text-dark-800 mb-3">{service.title}</h3>
+					<p class="text-body text-sm">{service.description}</p>
+				</div>
+			))}
+		</div>
+
+		<!-- E-Catalogue -->
+		<div class="bg-dark-900 rounded-3xl p-8 md:p-12 lg:p-16 relative overflow-hidden">
+			<!-- Decorative Background -->
+			<div class="absolute top-0 right-0 -m-32 w-96 h-96 bg-primary-600/20 rounded-full blur-3xl"></div>
+			<div class="absolute bottom-0 left-0 -m-32 w-96 h-96 bg-secondary-500/10 rounded-full blur-3xl"></div>
+			
+			<div class="relative z-10">
+				<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+					<div class="max-w-xl">
+						<h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Find Us on E-Catalogue</h2>
+						<p class="text-slate-300">Browse and procure our official maintenance services directly through the government's LKPP E-Katalog platform.</p>
+					</div>
+					<a href="https://e-katalog.lkpp.go.id/" target="_blank" rel="noopener noreferrer" class="btn-primary shrink-0">
+						Go to LKPP <span class="ml-2">→</span>
+					</a>
+				</div>
+
+				<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+					{catalogItems.map(item => (
+						<a href={item.link} target="_blank" rel="noopener noreferrer" class="block group">
+							<div class="bg-slate-800 rounded-2xl overflow-hidden border border-slate-700 hover:border-primary-500 transition-colors duration-300 h-full flex flex-col">
+								<div class="relative h-48 overflow-hidden">
+									<img src={item.image} alt={item.title} class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=2070&auto=format&fit=crop'" />
+									<div class="absolute inset-0 bg-dark-900/20 group-hover:bg-transparent transition-colors duration-300"></div>
+								</div>
+								<div class="p-6 flex-grow flex flex-col">
+									<h4 class="text-lg font-bold text-white mb-2 group-hover:text-primary-400 transition-colors">{item.title}</h4>
+									<p class="text-slate-400 text-sm flex-grow">{item.description}</p>
+									<span class="inline-flex items-center text-primary-500 text-sm font-medium mt-4">
+										View on E-Katalog
+										<svg class="w-4 h-4 ml-1 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+										</svg>
+									</span>
+								</div>
+							</div>
+						</a>
+					))}
+				</div>
+			</div>
+		</div>
+
+	</div>
+</section>

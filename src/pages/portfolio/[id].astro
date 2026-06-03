@@ -1,0 +1,131 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { portfolioData } from '../../data/portfolio';
+import type { PortfolioItem } from '../../data/portfolio';
+
+export function getStaticPaths() {
+  return portfolioData.map((project) => ({
+    params: { id: project.id },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: PortfolioItem;
+}
+
+const { project } = Astro.props;
+---
+
+<Layout title={`${project.title} - Tasmal Anugrah Mandiri Portfolio`} description={project.detailDescription}>
+  <!-- Breadcrumbs Area -->
+  <div class="bg-slate-100 py-6 border-b border-slate-200 mt-20">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+        <h1 class="text-2xl font-bold text-dark-900">Portfolio Details</h1>
+        <nav class="flex text-sm text-slate-500" aria-label="Breadcrumb">
+          <ol class="inline-flex items-center space-x-1 md:space-x-3">
+            <li class="inline-flex items-center">
+              <a href="/" class="hover:text-primary-600 transition-colors">Home</a>
+            </li>
+            <li>
+              <div class="flex items-center">
+                <svg class="w-4 h-4 text-slate-400 mx-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+                <span class="text-slate-700 font-medium">Portfolio Details</span>
+              </div>
+            </li>
+            <li>
+              <div class="flex items-center">
+                <svg class="w-4 h-4 text-slate-400 mx-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+                <span class="text-slate-400 truncate max-w-[150px]">{project.title}</span>
+              </div>
+            </li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <section class="section-padding bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+        
+        <!-- Image Gallery / Main Image -->
+        <div class="lg:col-span-2">
+          <div class="rounded-2xl overflow-hidden shadow-lg border border-slate-100 mb-8 bg-slate-50 relative group">
+            <!-- Main visual, falling back nicely if the image is missing -->
+            <img 
+              src={project.coverImage} 
+              alt={project.title} 
+              class="w-full h-auto max-h-[600px] object-cover"
+              onerror={`this.src='https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=2000&auto=format&fit=crop'`}
+            />
+            <div class="absolute top-4 left-4 bg-white/90 backdrop-blur text-primary-600 text-xs font-bold px-3 py-1 rounded-full shadow-sm uppercase tracking-wide">
+              Featured Image
+            </div>
+          </div>
+
+          <!-- Image Grid -->
+          {project.images && project.images.length > 0 && (
+            <div>
+              <h4 class="text-xl font-bold text-dark-800 mb-4 pb-2 border-b border-slate-100">Project Gallery</h4>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                {project.images.map((img) => (
+                  <div class="aspect-w-4 aspect-h-3 rounded-xl overflow-hidden shadow-sm border border-slate-200 group relative bg-slate-100">
+                    <img 
+                      src={img} 
+                      alt={`${project.title} gallery image`} 
+                      class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500 cursor-zoom-in" 
+                      onerror="this.parentElement.style.display='none'"
+                    />
+                    <div class="absolute inset-0 bg-primary-900/0 group-hover:bg-primary-900/10 transition-colors duration-300 pointer-events-none"></div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+
+        <!-- Project Info Sidebar -->
+        <div class="lg:col-span-1">
+          <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100 shadow-sm sticky top-28">
+            <h3 class="text-xl font-bold text-dark-800 mb-6 pb-4 border-b border-slate-200">Project Information</h3>
+            <ul class="space-y-4 mb-8">
+              <li class="flex flex-col">
+                <span class="text-xs text-slate-500 uppercase font-semibold tracking-wider mb-1">Category</span>
+                <span class="text-dark-900 font-medium">{project.category}</span>
+              </li>
+              <li class="flex flex-col">
+                <span class="text-xs text-slate-500 uppercase font-semibold tracking-wider mb-1">Client</span>
+                <span class="text-dark-900 font-medium">{project.client}</span>
+              </li>
+              <li class="flex flex-col">
+                <span class="text-xs text-slate-500 uppercase font-semibold tracking-wider mb-1">Project Date</span>
+                <span class="text-dark-900 font-medium">{project.date}</span>
+              </li>
+            </ul>
+
+            <div class="prose prose-slate">
+              <h2 class="text-2xl font-bold text-primary-600 mb-4 leading-tight">{project.description}</h2>
+              <p class="text-slate-600 leading-relaxed text-justify">
+                {project.detailDescription}
+              </p>
+            </div>
+            
+            <a href="/#portfolio" class="inline-flex items-center justify-center mt-8 text-primary-600 hover:text-primary-700 font-medium transition-colors">
+              <svg class="w-4 h-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+              </svg>
+              Back to Portfolio
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</Layout>
